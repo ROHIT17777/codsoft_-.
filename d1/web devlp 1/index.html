@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero__bar">
+            <span class="hero__brand">Uppari Rohith</span>
+            <nav class="hero__nav">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#resume">Resume</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+        <div class="hero__content">
+            <h1 class="hero__title">Uppari Rohith</h1>
+            <p class="hero__tagline">Frontend Developer · Student, </p>
+        </div>
+    </header>
+
+    <main>
+        <section class="about" id="about">
+            <div class="about__image-wrapper">
+                <img src="assets/profile.jpg" alt="Uppari Rohith standing in a green field" class="about__image">
+            </div>
+            <div class="about__content">
+                <h2>About Me</h2>
+                <p>
+                I’m U. Rohith, a Computer Science Engineering student at JB Institute of Engineering and Technology (JBIET), Hyderabad. I’m passionate about technology, programming, and building practical solutions that make everyday tasks easier.
+                </p>
+            </div>
+        </section>
+
+        <section class="skills" id="skills">
+            <h2>Skills</h2>
+            <ul class="skills__list">
+                <li>HTML &amp; Semantic Markup</li>
+                <li>CSS, Flexbox &amp; Grid</li>
+                <li>JavaScript (ES6+)</li>
+                <li>React &amp; Component Design</li>
+                <li>Responsive Design</li>
+                <li>Accessibility Best Practices</li>
+            </ul>
+        </section>
+
+        <section class="resume" id="resume">
+            <h2>Resume</h2>
+            <p>Download my resume to explore my professional experience in detail.</p>
+            <a class="button" href="assets/Alex-Taylor-Resume.pdf" download>Download Resume</a>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2>Contact</h2>
+            <p>Email: <a href="mailto:upparirohit@gmail.com">upparirohit@gmail.com</a></p>
+            <p>Phone: <a href="tel:+919381272322">9381272322</a></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="year"></span> Uppari Rohith. All rights reserved.</p>
+        <nav class="footer-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
+

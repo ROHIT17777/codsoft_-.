@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esports Coach Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Esports Coach Hub</h1>
+    <p>Find professional coaches for Valorant, CS2, Fortnite & more!</p>
+</header>
+
+<section class="coach-list">
+    <h2>Available Coaches</h2>
+    <div class="coach-card">
+        <h3>Coach Ryan</h3>
+        <p>Game: Valorant</p>
+        <p>Rank: Radiant</p>
+        <p>Rate: $15/hr</p>
+    </div>
+
+    <div class="coach-card">
+        <h3>Coach Sara</h3>
+        <p>Game: CS2</p>
+        <p>Rank: Global Elite</p>
+        <p>Rate: $18/hr</p>
+    </div>
+</section>
+
+<section class="form-section">
+    <h2>Book a Coaching Session</h2>
+    <form action="book" method="POST">
+        <label>Your Name</label>
+        <input type="text" name="playerName" required>
+
+        <label>Game</label>
+        <input type="text" name="game" required>
+
+        <label>Coach Name</label>
+        <input type="text" name="coachName" required>
+
+        <label>Preferred Time</label>
+        <input type="text" name="time" required>
+
+        <button type="submit">Book Now</button>
+    </form>
+</section>
+
+</body>
+</html>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #0f0f0f;
+    color: #fff;
+}
+
+header {
+    text-align: center;
+    padding: 40px;
+    background: #1e1e1e;
+    border-bottom: 2px solid #ff4655;
+}
+
+.coach-list {
+    padding: 20px;
+}
+
+.coach-card {
+    background: #1c1c1c;
+    padding: 20px;
+    margin: 10px 0;
+    border-left: 4px solid #ff4655;
+    border-radius: 5px;
+}
+
+.form-section {
+    background: #141414;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px;
+    background: #ff4655;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #ff3344;
+}
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class BookCoachServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String playerName = request.getParameter("playerName");
+        String game = request.getParameter("game");
+        String coachName = request.getParameter("coachName");
+        String time = request.getParameter("time");
+
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        out.println("<html><body style='background:#0f0f0f; color:white; font-family:Arial;'>");
+        out.println("<h1>Booking Confirmed!</h1>");
+        out.println("<p><strong>Player:</strong> " + playerName + "</p>");
+        out.println("<p><strong>Game:</strong> " + game + "</p>");
+        out.println("<p><strong>Coach:</strong> " + coachName + "</p>");
+        out.println("<p><strong>Time:</strong> " + time + "</p>");
+        out.println("<p>Your coach will contact you soon!</p>");
+        out.println("</body></html>");
+    }
+}
+<web-app>
+    <servlet>
+        <servlet-name>BookCoachServlet</servlet-name>
+        <servlet-class>BookCoachServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>BookCoachServlet</servlet-name>
+        <url-pattern>/book</url-pattern>
+    </servlet-mapping>
+</web-app>
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Games</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .list { display:flex; gap:12px; flex-wrap:wrap; }
+    .card { border:1px solid #ddd; padding:12px; width:220px; border-radius:6px; }
+    iframe { width:100%; height:480px; border:1px solid #ccc; display:block; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <h1>Games</h1>
+  <div class="list">
+    <div class="card">
+      <h3>Tic-Tac-Toe</h3>
+      <p>Local or open the online room.</p>
+      <button onclick="openGame('games/tictactoe/index.html')">Open</button>
+      <button onclick="openGame('games/tictactoe/online-room.html')">Open online room</button>
+    </div>
+
+    <div class="card">
+      <h3>Embed an external game</h3>
+      <p>Play an external HTML5 game inside the page.</p>
+      <button onclick="openExternal('https://example.com/some-game')">Load external</button>
+    </div>
+  </div>
+
+  <iframe id="player" src=""></iframe>
+
+  <script>
+    function openGame(path){ document.getElementById('player').src = path; }
+    function openExternal(url){ document.getElementById('player').src = url; }
+  </script>
+</body>
+</html><!doctype html>
+<html>
+<head><meta charset="utf-8"/><title>Tic-Tac-Toe</title>
+<style>
+  body{font-family:Arial;padding:10px} table{border-collapse:collapse} td{width:90px;height:90px;text-align:center;font-size:48px;border:1px solid #333;cursor:pointer}
+</style>
+</head>
+<body>
+  <h2>Tic-Tac-Toe (local)</h2>
+  <table id="board"><tbody>
+    <tr><td data-i="0"></td><td data-i="1"></td><td data-i="2"></td></tr>
+    <tr><td data-i="3"></td><td data-i="4"></td><td data-i="5"></td></tr>
+    <tr><td data-i="6"></td><td data-i="7"></td><td data-i="8"></td></tr>
+  </tbody></table>
+  <p id="status"></p>
+<script>
+  const boardEl = document.getElementById('board');
+  let cells = Array(9).fill(null);
+  let turn = 'X';
+  const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  boardEl.addEventListener('click', e=>{
+    const td = e.target.closest('td'); if(!td) return;
+    const i = +td.dataset.i;
+    if(cells[i]) return;
+    cells[i]=turn; td.textContent=turn;
+    const winner = lines.find(l=>cells[l[0]] && cells[l[0]]===cells[l[1]] && cells[l[1]]===cells[l[2]]);
+    if(winner){ document.getElementById('status').textContent = turn + ' wins'; boardEl.style.pointerEvents='none'; return; }
+    if(cells.every(Boolean)){ document.getElementById('status').textContent='Draw'; return; }
+    turn = turn === 'X' ? 'O' : 'X';
+    document.getElementById('status').textContent = "Turn: " + turn;
+  });
+</script>
+</body>
+</html>
